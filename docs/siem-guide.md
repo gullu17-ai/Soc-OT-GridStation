@@ -5,7 +5,7 @@ replacement for demonstrating the selected SIEM.
 
 ## Splunk
 
-1. Create an index named `smartgrid`.
+1. Create indexes named `smartgrid_events` and `smartgrid_detections`.
 2. Copy `siem/splunk/props.conf` into an app's `local` directory.
 3. Copy `siem/splunk/inputs.conf`, replace `/ABSOLUTE/PATH/TO/SOC_Project`, and restart
    the relevant Splunk component.
@@ -13,8 +13,10 @@ replacement for demonstrating the selected SIEM.
 5. Import `siem/splunk/dashboard.xml` as a Classic XML dashboard.
 6. Save the three scenario searches as alerts if required by the marking rubric.
 
-For one-time manual upload, select `events.jsonl`, set source type to `_json` or
-`smartgrid:json`, set the timestamp field to `timestamp`, and use the `smartgrid` index.
+For one-time manual upload, use Splunk's existing `_json` source type. Upload
+`events.jsonl` to `smartgrid_events` and `detections.jsonl` to
+`smartgrid_detections`. Do not replace the built-in `_json` source type. Set the search
+time range to **All time** before running the supplied searches.
 
 ## Wazuh
 
@@ -42,6 +44,5 @@ detections are ingested; avoid double-counting them in one panel.
 - Dashboard overview with timeline and alerts by rule.
 - Normal-event search demonstrating comparison data.
 
-Splunk and Wazuh deployment are environment-specific and remain unverified until run on
-the student's installed SIEM. The supplied content is configuration material, not proof
-that an external service accepted it.
+The included screenshots verify the Splunk Enterprise workflow. Wazuh deployment remains
+environment-specific and unverified until run on a Wazuh manager.

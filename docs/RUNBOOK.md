@@ -129,15 +129,17 @@ Record the filter and matching packet count beside every screenshot.
 
 ## 10. Splunk workflow
 
-1. Create index `smartgrid`.
+1. Create indexes `smartgrid_events` and `smartgrid_detections`.
 2. Replace `/ABSOLUTE/PATH/TO/SOC_Project` in `siem/splunk/inputs.conf`.
 3. Install `inputs.conf` and `props.conf` under an app's `local/` directory.
 4. Run every query in `siem/splunk/searches.spl`.
 5. Import `siem/splunk/dashboard.xml` as a Classic XML dashboard.
 6. Capture ingestion, each attack result and the final dashboard.
 
-For one-time upload, upload `evidence/latest/events.jsonl`, use a JSON source type, and
-map `_time` from `timestamp`.
+For one-time upload, select Splunk's existing `_json` source type. Upload
+`evidence/latest/events.jsonl` to `smartgrid_events` and
+`evidence/latest/detections.jsonl` to `smartgrid_detections`. Do not replace the built-in
+source type. Set the time range to **All time**.
 
 ## 11. Wazuh workflow
 

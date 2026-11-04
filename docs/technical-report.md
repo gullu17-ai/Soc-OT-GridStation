@@ -12,7 +12,8 @@ truth, a Wireshark-compatible PCAP, local alerts, metrics, and integrity hashes.
 ## 2. Scope and safety
 
 The implementation uses only synthetic devices, private addresses, and generated traffic.
-Packets are written directly to an offline PCAP and are never transmitted. The project is
+Offline packets are written directly to a PCAP. The optional live demonstration transmits
+only between authorized Kali and Ubuntu VMs on an isolated virtual network. The project is
 not a utility emulator, does not claim production protocol fidelity, and must not be used
 against deployed meters or operational networks.
 
@@ -23,6 +24,29 @@ identities. `GRID-MGMT-01` is the only authorized initiator for substation Modbu
 Meters publish JSON telemetry over UDP/20000, while management polling uses Modbus/TCP on
 TCP/502. JSON Lines form the SIEM event layer. See `architecture.md` and
 `protocol-stack.md` for diagrams and detailed boundaries.
+
+```mermaid
+flowchart LR
+    M[Four simulated smart meters] -->|UDP JSON telemetry| G[Grid management]
+    G -->|Modbus/TCP reads| S[Two simulated substations]
+    M -. abnormal Modbus path .-> S
+    E[Unauthorized engineering source] -. failed login and register write .-> S
+    M -. 400 V and 999 kW telemetry .-> G
+    G --> L[JSONL logs and ground truth]
+    S --> L
+    L --> D[Local detector]
+    L --> SIEM[Splunk Enterprise]
+    P[PCAP generator] --> W[Wireshark]
+```
+
+| Layer | Laboratory protocol or format | Purpose |
+|---|---|---|
+| Application | Modbus/TCP function 3 and function 6 | Substation reads and controlled register writes |
+| Application | Synthetic JSON telemetry | Voltage, frequency, demand and current reporting |
+| Transport | TCP/502 offline and TCP/5020 live | Modbus request/response traffic |
+| Transport | UDP/20000 offline | Synthetic telemetry transport |
+| Network/link | IPv4 and Ethernet | Private laboratory addressing and packet capture |
+| SOC evidence | JSON Lines, CSV and PCAP | SIEM ingestion, ground truth and Wireshark analysis |
 
 ## 4. Implementation
 
@@ -54,10 +78,12 @@ the voltage and demand envelope violations.
 
 ## 6. Detection and analysis
 
-The local detector provides repeatable reference results. Splunk searches and dashboard
-XML are provided for raw-event investigation. Wazuh local rules are provided for the same
-three scenarios. Wireshark filters isolate normal Modbus reads, the two unauthorized
-source paths, and the anomalous telemetry payload.
+The local detector provides repeatable reference results. Splunk Enterprise was configured
+with separate `smartgrid_events` and `smartgrid_detections` indexes, the JSON evidence was
+successfully ingested, the supplied searches were executed, and the dashboard was verified.
+Wazuh local rules are supplied as an optional alternative but were not deployed. Wireshark
+filters isolate normal Modbus reads, the unauthorized source paths, register writes, and
+the anomalous telemetry payload.
 
 A local GridWatch SOC website provides an additional presentation layer. It visualizes
 the simulated topology, process telemetry, alerts, attack scenarios, and recent events,
@@ -71,14 +97,49 @@ demand. All three scenarios were detected, and event-level attack recall was 1.0
 deterministic data set. Wireshark/TShark identified Ethernet, IPv4, TCP, UDP, and Modbus
 traffic and decoded the attack requests as Modbus function 3 and function 6 respectively.
 
-Add the following GUI evidence to the final submitted report:
+### 6.1 Wireshark evidence
 
-- Screenshot 1: Wireshark normal Modbus baseline.
-- Screenshot 2: abnormal meter-to-substation communication.
-- Screenshot 3: unauthorized Modbus function-6 write.
-- Screenshot 4: anomalous telemetry JSON.
-- Screenshot 5: SIEM dashboard.
-- Screenshot 6–8: one SIEM result per attack scenario.
+Normal Modbus/TCP baseline from the approved management source:
+
+![Normal Modbus activity](report-assets/wireshark/01-normal-modbus-activity.png)
+
+Controlled abnormal device-to-substation request:
+
+![Abnormal device communication](report-assets/wireshark/02-abnormal-device-communication.png)
+
+Controlled unauthorized configuration write:
+
+![Unauthorized configuration change](report-assets/wireshark/03-unauthorized-configuration-change.png)
+
+Controlled telemetry manipulation activation and resulting abnormal responses:
+
+![Unusual telemetry activation](report-assets/wireshark/04-unusual-telemetry-activation.png)
+
+![Abnormal telemetry responses](report-assets/wireshark/05-abnormal-telemetry-responses.png)
+
+### 6.2 Splunk evidence
+
+Normal events indexed for comparison:
+
+![Splunk normal activity](report-assets/splunk/01-normal-activity.png)
+
+Abnormal communication and unauthorized configuration investigation results:
+
+![Splunk abnormal communication](report-assets/splunk/02-abnormal-communication.png)
+
+![Splunk unauthorized configuration](report-assets/splunk/03-unauthorized-configuration.png)
+
+Unusual telemetry result and the two corresponding detection alerts:
+
+![Splunk unusual telemetry](report-assets/splunk/04-unusual-telemetry.png)
+
+![Splunk telemetry alerts](report-assets/splunk/05-telemetry-detection-alerts.png)
+
+The final dashboard reports 69 ingested events, five alerts, and all three attack scenarios:
+
+![Splunk dashboard overview](report-assets/splunk/07-dashboard-overview.png)
+
+![Splunk dashboard evidence](report-assets/splunk/08-dashboard-comparison-and-evidence.png)
 
 ## 7. Evaluation method
 
@@ -102,11 +163,23 @@ establish field detection performance.
 
 The lab uses minimal Modbus framing and a documented custom JSON telemetry format. It does
 not simulate breaker physics, IEC 61850 GOOSE, DNP3 Secure Authentication, encrypted
-transport, packet loss, or a full HMI. Future work can add an isolated containerized PLC,
-stateful baselining, broader normal variation, precision/recall evaluation, and validated
-deployment on a selected SIEM.
+transport, packet loss, or production equipment. Splunk is verified; the supplied Wazuh
+content remains unverified. Future work can add stateful baselining, broader normal
+variation, precision/recall evaluation, and additional authorized protocol simulators.
 
-## 10. Responsibility distribution
+## 10. Deliverable verification
+
+| Required deliverable | Completion evidence |
+|---|---|
+| Architecture diagram | Section 3 and `architecture.md` |
+| Protocol stack discussion | Section 3 and `protocol-stack.md` |
+| Reproducible simulation | `scripts/run_demo.sh`, `RUNBOOK.md`, tests and fixed-seed evidence generation |
+| Three controlled attacks | Section 5, `attack-scenarios.md`, PCAP, JSONL and ground-truth CSV |
+| Wireshark analysis | Section 6.1 and `report-assets/wireshark` |
+| SIEM searches and dashboard | Section 6.2, `siem/splunk` and `report-assets/splunk` |
+| Technical report and mitigations | This document, including Sections 7 through 9 |
+
+## 11. Responsibility distribution
 
 - Simulation lead: topology, normal traffic, logs, and architecture documentation.
 - Attack lead: scenario execution, expected indicators, PCAP, and ground truth.

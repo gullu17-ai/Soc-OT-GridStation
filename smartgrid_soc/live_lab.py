@@ -202,7 +202,7 @@ def write_import_guide(path: Path) -> None:
         "===================================\n\n"
         "Splunk:\n"
         "1. Add live_events.jsonl and live_detections.jsonl as JSON sources.\n"
-        "2. Set sourcetype to smartgrid:json.\n"
+        "2. Select Splunk's existing _json sourcetype and index smartgrid_events.\n"
         "3. Use the supplied siem/splunk searches and dashboard.\n\n"
         "Wazuh:\n"
         "1. Place live_events.jsonl on the monitored endpoint.\n"

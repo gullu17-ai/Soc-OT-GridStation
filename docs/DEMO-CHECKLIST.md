@@ -29,27 +29,27 @@
 
 ## Required evidence
 
-- [ ] Architecture diagram rendered in the report.
-- [ ] Protocol stack discussion.
-- [ ] Normal Modbus Wireshark screenshot.
-- [ ] Abnormal communication screenshot.
-- [ ] Unauthorized function-6 write screenshot.
-- [ ] Unusual telemetry screenshot.
+- [x] Architecture diagram rendered in the report.
+- [x] Protocol stack discussion.
+- [x] Normal Modbus Wireshark screenshot.
+- [x] Abnormal communication screenshot.
+- [x] Unauthorized function-6 write screenshot.
+- [x] Unusual telemetry screenshot.
 - [ ] Protocol Hierarchy screenshot.
-- [ ] SIEM ingestion screenshot.
-- [ ] One SIEM result per attack scenario.
-- [ ] Final SIEM dashboard screenshot.
-- [ ] Normal SIEM activity for comparison.
-- [ ] Ground-truth CSV and SHA-256 manifest.
+- [x] SIEM ingestion screenshot.
+- [x] One SIEM result per attack scenario.
+- [x] Final SIEM dashboard screenshot.
+- [x] Normal SIEM activity for comparison.
+- [x] Ground-truth CSV and SHA-256 manifest.
 - [ ] Team member names and responsibility breakdown.
 
 ## Final report checks
 
-- [ ] Replace all screenshot placeholders.
-- [ ] Record actual packet and SIEM result counts.
-- [ ] Clearly distinguish implemented, verified and unverified components.
-- [ ] State that only simulated devices and authorized lab traffic were used.
-- [ ] Include limitations and mitigation recommendations.
+- [x] Replace all screenshot placeholders.
+- [x] Record actual packet and SIEM result counts.
+- [x] Clearly distinguish implemented, verified and unverified components.
+- [x] State that only simulated devices and authorized lab traffic were used.
+- [x] Include limitations and mitigation recommendations.
 - [ ] Confirm every student can explain the complete project.
 - [ ] Export the final report to the required PDF or DOCX format.
 

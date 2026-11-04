@@ -21,12 +21,12 @@ detections, and Splunk/Wazuh configuration.
 | Local SOC dashboard | Implemented |
 | Ubuntu Modbus process simulator and FUXA HMI | Implemented and previously live-verified |
 | 25-second live telemetry attack and FUXA warning | Implemented |
-| Splunk searches and dashboard XML | Supplied; must be imported and evidenced by students |
+| Splunk ingestion, searches, results and dashboard | Implemented and verified in Splunk Enterprise |
 | Wazuh decoder, rules and ingestion snippet | Supplied; must be imported and evidenced by students |
-| Final Wireshark/SIEM screenshots | Not included; capture them in your own lab |
+| Wireshark and Splunk screenshots | Captured and included under `docs/report-assets/` |
 
 See [`docs/implementation-status.md`](docs/implementation-status.md) for the verification
-boundary. Do not claim Splunk or Wazuh deployment until it has been tested in that product.
+boundary. Splunk is verified; Wazuh remains supplied but unverified.
 
 ## Architecture
 
@@ -192,6 +192,8 @@ Only one external SIEM is required unless your instructor says otherwise.
 - Searches: `siem/splunk/searches.spl`.
 - Classic XML dashboard: `siem/splunk/dashboard.xml`.
 - Replace the placeholder absolute project path before use.
+- Use indexes `smartgrid_events` and `smartgrid_detections`; the verified manual-upload
+  workflow is documented in `docs/siem-guide.md`.
 
 ### Wazuh
 
@@ -249,6 +251,6 @@ web_server.py           Loopback-only dashboard and API
 
 ## Final submission reminder
 
-Add your own Wireshark screenshots, SIEM results, team names, responsibility breakdown
-and final evaluation to the report. Configuration files alone are not evidence that
-Splunk or Wazuh accepted the data.
+Add team names and export the technical report to the format required by the instructor.
+The repository includes verified Wireshark and Splunk evidence; Wazuh remains an optional,
+unverified alternative because the project requirement is satisfied using Splunk.

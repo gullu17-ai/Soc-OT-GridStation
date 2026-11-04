@@ -14,11 +14,11 @@
 | Live Modbus process and FUXA HMI | Implemented and live-verified | Eight live tags display normal telemetry, the `400 V` / `999 kW` attack state, and automatic recovery |
 | Offline Wireshark PCAP | Implemented and CLI-verified | TShark decoded all 67 frames and all 34 Modbus/TCP frames |
 | Automated tests | Implemented | Standard-library unit tests |
-| Splunk ingestion/searches/dashboard | Supplied, externally unverified | Requires a running Splunk installation |
+| Splunk ingestion/searches/dashboard | Implemented and externally verified | Splunk Enterprise indexed 69 events and five detections across three scenarios; screenshots are under `docs/report-assets/splunk` |
 | Wazuh ingestion/decoder/rules | Supplied, externally unverified | Requires a running Wazuh manager |
-| Wireshark screenshots | Not yet captured | Must be captured in the student's GUI |
-| SIEM screenshots/results | Not yet captured | Must be captured after import |
+| Wireshark screenshots | Captured and verified | Normal traffic and all three controlled attacks are under `docs/report-assets/wireshark` |
+| SIEM screenshots/results | Captured and verified | Normal activity, attack searches, five detections and dashboard panels are under `docs/report-assets/splunk` |
 | Physical grid/process behavior | Out of scope | No physical equipment or production traffic used |
 
-Do not describe supplied external configurations as successfully deployed until they have
-been loaded and evidenced in the target product.
+Splunk was loaded and evidenced in the target product. Do not describe the optional Wazuh
+configuration as deployed unless it is separately tested on a Wazuh manager.
