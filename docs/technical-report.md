@@ -1,5 +1,12 @@
 # Technical Report: SOC for a Smart Electrical Grid
 
+**Prepared by**
+
+- Muhammad Abdullah - 23I-2064
+- Momin Amin - 23I-2081
+
+**Submission date:** 4 November 2026
+
 ## 1. Executive summary
 
 This project implements a safe prototype SOC for a simulated electrical-grid environment.
@@ -181,7 +188,9 @@ variation, precision/recall evaluation, and additional authorized protocol simul
 
 ## 11. Responsibility distribution
 
-- Simulation lead: topology, normal traffic, logs, and architecture documentation.
-- Attack lead: scenario execution, expected indicators, PCAP, and ground truth.
-- Detection lead: Wireshark analysis, SIEM ingestion, searches, rules, and dashboard.
-- All members: integration, tests, evidence review, and final presentation.
+- Muhammad Abdullah (23I-2064) and Momin Amin (23I-2081) jointly completed the
+  simulation, attack generation, detection, integration, testing, evidence review, and
+  report preparation.
+- Both students must be able to explain the architecture, normal activity, all three
+  controlled attacks, Wireshark evidence, Splunk investigation, dashboard, limitations,
+  and mitigations.

@@ -231,6 +231,7 @@ Detailed steps and required screenshots are in [`docs/siem-guide.md`](docs/siem-
 - [`docs/protocol-stack.md`](docs/protocol-stack.md) — protocol layers.
 - [`docs/attack-scenarios.md`](docs/attack-scenarios.md) — procedures and indicators.
 - [`docs/technical-report.md`](docs/technical-report.md) — report draft.
+- [`output/pdf/Smart_Electrical_Grid_SOC_Technical_Report.pdf`](output/pdf/Smart_Electrical_Grid_SOC_Technical_Report.pdf) — submission-ready PDF report.
 - [`docs/live-lab-guide.md`](docs/live-lab-guide.md) — VM and FUXA details.
 
 ## Repository structure
