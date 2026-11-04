@@ -1,0 +1,4 @@
+<decoder name="smartgrid-json">
+  <prematch>^\{.*\"event_type\"</prematch>
+  <plugin_decoder>JSON_Decoder</plugin_decoder>
+</decoder>

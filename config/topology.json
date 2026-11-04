@@ -1,0 +1,33 @@
+{
+  "simulation": {
+    "name": "Smart Electrical Grid SOC Laboratory",
+    "seed": 20261014,
+    "start_time": "2026-10-14T13:00:00Z",
+    "normal_cycles": 8
+  },
+  "network": {
+    "mode": "offline-pcap",
+    "lab_cidr": "10.20.0.0/16",
+    "modbus_port": 502,
+    "telemetry_port": 20000
+  },
+  "management": {
+    "id": "GRID-MGMT-01",
+    "ip": "10.20.0.10",
+    "role": "grid_management"
+  },
+  "substations": [
+    {"id": "SUBSTATION-A", "ip": "10.20.10.10", "unit_id": 1, "role": "substation_gateway"},
+    {"id": "SUBSTATION-B", "ip": "10.20.10.11", "unit_id": 2, "role": "substation_gateway"}
+  ],
+  "meters": [
+    {"id": "METER-001", "ip": "10.20.20.1", "substation": "SUBSTATION-A"},
+    {"id": "METER-002", "ip": "10.20.20.2", "substation": "SUBSTATION-A"},
+    {"id": "METER-003", "ip": "10.20.20.3", "substation": "SUBSTATION-B"},
+    {"id": "METER-004", "ip": "10.20.20.4", "substation": "SUBSTATION-B"}
+  ],
+  "controlled_attack_sources": {
+    "abnormal_device": "10.20.20.50",
+    "unauthorized_engineering": "10.20.30.66"
+  }
+}

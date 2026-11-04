@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Local smart electrical grid SOC simulation dashboard">
+  <title>SmartGrid SOC</title>
+  <link rel="stylesheet" href="/light.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="SmartGrid SOC home">
+        <img src="/assets/smartgrid-soc-logo.png" alt="SmartGrid SOC">
+      </a>
+      <nav aria-label="Dashboard navigation">
+        <a class="active" href="#overview"><span>01</span> Overview</a>
+        <a href="#topology"><span>02</span> Grid topology</a>
+        <a href="#telemetry"><span>03</span> Telemetry</a>
+        <a href="#detections"><span>04</span> Detections</a>
+        <a href="#events"><span>05</span> Event log</a>
+        <a href="#live-lab"><span>06</span> Live lab</a>
+      </nav>
+      <div class="safety-card">
+        <span class="pulse-dot"></span>
+        <div><strong>LAB SAFETY</strong><small>Isolated OT traffic only</small></div>
+      </div>
+      <div class="side-footer">SMART GRID SOC<br>LIVE LAB · V1.0</div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <p id="page-eyebrow" class="eyebrow">Security Operations</p>
+          <h1 id="page-title">Dashboard <span id="page-context">Overview</span></h1>
+        </div>
+        <div class="top-actions">
+          <div class="clock"><span id="utc-date">—</span><strong id="utc-time">—</strong><small>UTC</small></div>
+          <a class="run-button" href="#live-lab"><span>⚡</span> Live lab</a>
+        </div>
+      </header>
+
+      <section id="overview" class="hero-status view-section active" data-view="overview">
+        <div class="status-copy">
+          <span id="monitor-status" class="system-status"><i></i> CONNECTING LIVE FEED</span>
+          <h2>Live grid security posture</h2>
+          <p>Read-only monitoring of the connected Ubuntu OT process from Kali.</p>
+        </div>
+        <div class="last-run"><small>LAST LIVE SAMPLE</small><strong id="last-sample">Waiting…</strong></div>
+      </section>
+
+      <section id="live-lab" class="live-lab-bar view-section" data-view="live-lab" aria-labelledby="live-lab-title" hidden>
+        <div class="live-summary">
+          <span id="live-state" class="live-state checking">Checking live lab</span>
+          <div><h2 id="live-lab-title">Controlled live attacks</h2><p>Runs three fixed scenarios from Kali to <code>10.20.10.10:5020</code>, captures <code>eth1</code>, then restores safe values.</p></div>
+        </div>
+        <div class="live-actions">
+          <a id="live-download-button" class="download-button disabled" href="/api/live/download" aria-disabled="true">Download evidence ZIP</a>
+          <button id="live-run-button" class="live-run-button" disabled>Run live attacks</button>
+        </div>
+      </section>
+
+      <section class="kpi-grid view-section active" data-view="overview" aria-label="Key metrics">
+        <article class="kpi"><div class="kpi-icon cyan">⌁</div><div><small>LIVE EVENTS</small><strong id="metric-events">—</strong><span id="metric-events-note">Current monitoring session</span></div></article>
+        <article class="kpi"><div class="kpi-icon amber">⚡</div><div><small>LIVE HOSTS</small><strong id="metric-packets">2</strong><span>Kali + Ubuntu OT VM</span></div></article>
+        <article class="kpi"><div class="kpi-icon red">!</div><div><small>LIVE DETECTIONS</small><strong id="metric-alerts">—</strong><span>Latest controlled attack run</span></div></article>
+        <article class="kpi"><div class="kpi-icon green">✓</div><div><small>MODBUS LINK</small><strong id="metric-recall">—</strong><span>10.20.10.10:5020</span></div></article>
+      </section>
+
+      <div class="dashboard-grid">
+        <section id="topology" class="panel topology-panel view-section" data-view="topology" hidden>
+          <div class="panel-head"><div><p class="eyebrow">LIVE ASSET MAP</p><h2>Connected lab topology</h2></div><span class="badge">2 LIVE HOSTS</span></div>
+          <div class="topology live-topology" role="img" aria-label="Kali SOC connected to the Ubuntu OT VM over live Modbus TCP">
+            <svg class="links" viewBox="0 0 900 390" preserveAspectRatio="none" aria-hidden="true"><path class="normal-link live-link" d="M285 195 L615 195"/></svg>
+            <div class="node kali-live"><span class="node-icon">⌘</span><div><strong>KALI-SOC</strong><small>10.20.0.20 · MONITOR / ATTACK</small></div><i></i></div>
+            <div class="flow-label">MODBUS/TCP · 5020</div>
+            <div class="node ot-live"><span class="node-icon">▥</span><div><strong>SOC-GRID-OT</strong><small>10.20.10.10 · FUXA + PROCESS</small></div><i></i></div>
+          </div>
+          <div class="legend"><span><i class="green-dot"></i> Host online</span><span><i class="line-dot"></i> Live read/write lab traffic</span></div>
+        </section>
+
+        <section class="panel attack-panel view-section active" data-view="overview">
+          <div class="panel-head"><div><p class="eyebrow">LIVE LAB</p><h2>Controlled attack scenarios</h2></div><span id="scenario-badge" class="badge">READY</span></div>
+          <div id="scenario-list" class="scenario-list"></div>
+        </section>
+
+        <section id="telemetry" class="panel chart-panel view-section" data-view="telemetry" hidden>
+          <div class="panel-head"><div><p class="eyebrow">PROCESS VISIBILITY</p><h2>Live process telemetry</h2></div><div class="chart-legend"><span><i class="cyan-dot"></i> Voltage</span><span><i class="amber-dot"></i> Demand</span></div></div>
+          <div class="chart-wrap"><canvas id="telemetry-chart" aria-label="Voltage and demand telemetry chart"></canvas><div class="chart-tooltip" id="chart-tooltip"></div></div>
+          <div class="thresholds"><span>Voltage threshold: 207–253 V</span><span>Live demand alert: above 250 kW</span></div>
+        </section>
+
+        <section id="detections" class="panel alerts-panel view-section" data-view="detections" hidden>
+          <div class="panel-head"><div><p class="eyebrow">RULE ENGINE</p><h2>Detection queue</h2></div><button id="export-button" class="text-button">Export JSON</button></div>
+          <div id="alerts-list" class="alerts-list"></div>
+        </section>
+
+        <section id="events" class="panel events-panel view-section" data-view="events" hidden>
+          <div class="panel-head"><div><p class="eyebrow">EVIDENCE STREAM</p><h2>Recent events</h2></div><div class="filters"><button class="filter active" data-filter="">All</button><button class="filter" data-filter="normal">Normal</button><button class="filter" data-filter="attack">Attacks</button></div></div>
+          <div class="table-wrap"><table><thead><tr><th>Time</th><th>Event</th><th>Source</th><th>Activity</th><th>Scenario</th><th>Class</th></tr></thead><tbody id="event-rows"></tbody></table></div>
+        </section>
+      </div>
+
+      <footer><span>SmartGrid SOC · Isolated live laboratory</span><span>Showing connected systems only</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

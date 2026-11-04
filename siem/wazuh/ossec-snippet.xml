@@ -1,0 +1,6 @@
+<!-- Replace the path, then place this inside the Wazuh manager's <ossec_config>. -->
+<localfile>
+  <location>/ABSOLUTE/PATH/TO/SOC_Project/evidence/latest/events.jsonl</location>
+  <log_format>json</log_format>
+  <label key="environment">smart-grid-lab</label>
+</localfile>

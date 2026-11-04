@@ -1,0 +1,35 @@
+## Dataset validation
+index=smartgrid sourcetype=smartgrid:json
+| stats count by event_type scenario ground_truth
+
+## SG001 - abnormal device communication
+index=smartgrid sourcetype=smartgrid:json event_type=network dst_port=502
+| where src_ip!="10.20.0.10" AND (dst_ip="10.20.10.10" OR dst_ip="10.20.10.11")
+| table _time event_id src_ip src_device dst_ip dst_device protocol action scenario
+
+## SG002 - unauthorized configuration change
+index=smartgrid sourcetype=smartgrid:json event_type=configuration action=write_register
+| where src_ip!="10.20.0.10" OR auth_result!="success"
+| table _time event_id src_ip dst_ip register value auth_result change_ticket scenario
+
+## SG003/SG004 - unusual telemetry
+index=smartgrid sourcetype=smartgrid:json event_type=telemetry
+| where voltage_v<207 OR voltage_v>253 OR demand_kw<0 OR demand_kw>25
+| table _time event_id src_device src_ip voltage_v demand_kw frequency_hz scenario
+
+## Authentication failures near configuration changes
+index=smartgrid sourcetype=smartgrid:json (event_type=authentication auth_result=failure) OR event_type=configuration
+| transaction src_ip maxspan=5m
+| table _time src_ip eventcount event_type action auth_result dst_device
+
+## Detection KPI panel
+index=smartgrid sourcetype=smartgrid:detection
+| stats count as alerts dc(scenario) as attack_scenarios values(name) as detections by severity
+
+## Timeline panel
+index=smartgrid sourcetype=smartgrid:json
+| timechart span=1s count by scenario
+
+## Telemetry comparison panel
+index=smartgrid sourcetype=smartgrid:json event_type=telemetry
+| timechart span=1s avg(voltage_v) as voltage_v avg(demand_kw) as demand_kw by src_device

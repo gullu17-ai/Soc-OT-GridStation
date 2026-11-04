@@ -1,0 +1,40 @@
+<group name="smartgrid,ot,">
+  <rule id="110100" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="event_type">.+</field>
+    <description>Smart-grid laboratory event</description>
+  </rule>
+
+  <rule id="110101" level="10">
+    <if_sid>110100</if_sid>
+    <field name="scenario">attack_abnormal_communication</field>
+    <field name="event_type">network</field>
+    <description>Smart grid: abnormal device communication with substation</description>
+    <mitre><id>T0846</id></mitre>
+  </rule>
+
+  <rule id="110102" level="12">
+    <if_sid>110100</if_sid>
+    <field name="scenario">attack_unauthorized_configuration</field>
+    <field name="event_type">configuration</field>
+    <description>Smart grid: unauthorized configuration change</description>
+    <mitre><id>T0836</id></mitre>
+  </rule>
+
+  <rule id="110104" level="10">
+    <if_sid>110100</if_sid>
+    <field name="scenario">attack_unauthorized_configuration</field>
+    <field name="event_type">authentication</field>
+    <field name="auth_result">failure</field>
+    <description>Smart grid: unauthorized engineering authentication failure</description>
+    <mitre><id>T0812</id></mitre>
+  </rule>
+
+  <rule id="110103" level="10">
+    <if_sid>110100</if_sid>
+    <field name="scenario">attack_unusual_telemetry</field>
+    <field name="event_type">telemetry</field>
+    <description>Smart grid: unusual telemetry values</description>
+    <mitre><id>T0831</id></mitre>
+  </rule>
+</group>

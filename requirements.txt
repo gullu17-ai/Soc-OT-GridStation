@@ -1,0 +1,2 @@
+# The simulation and tests use only the Python 3 standard library.
+# Wireshark and either Splunk or Wazuh are optional external analysis platforms.
